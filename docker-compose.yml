@@ -1,0 +1,31 @@
+services:
+  backend:
+    image: lab-git-backend:2.0
+    build:
+      context: https://github.com/ivsamm/lab-git-backend.git#v2.0
+      dockerfile: Dockerfile
+    container_name: lab-backend-2.0
+    volumes:
+      - backend_data_file:/app/data.txt
+    networks:
+      - app-network
+    restart: always
+
+  frontend:
+    image: lab-git-frontend:2.0
+    build:
+      context: https://github.com/ivsamm/lab-git-frontend.git#v2.0
+      dockerfile: Dockerfile
+    container_name: lab-frontend-2.0
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: always
+
+volumes:
+  backend_data_file:
+
+networks:
+  app-network:
+    driver: bridge
