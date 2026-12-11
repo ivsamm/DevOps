@@ -1,0 +1,29 @@
+---
+- name: Загрузить переменные роли по умолчанию
+  ansible.builtin.include_vars:
+    file: ../defaults/main.yml
+  tags:
+    - always
+
+- name: Установка Docker и Docker Compose
+  ansible.builtin.import_tasks: install_docker.yml
+  tags:
+    - rollout
+    - install
+
+- name: Клонирование репозиториев frontend, backend (v2.0) и DevOps
+  ansible.builtin.import_tasks: clone_repos.yml
+  tags:
+    - rollout
+    - clone
+
+- name: Запуск микросервисов через Docker Compose
+  ansible.builtin.import_tasks: start.yml
+  tags:
+    - rollout
+    - start
+
+- name: Остановка микросервисов через Docker Compose
+  ansible.builtin.import_tasks: stop.yml
+  tags:
+    - stop

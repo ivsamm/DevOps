@@ -1,0 +1,7 @@
+---
+- name: Управление микросервисами v2.0 через Docker Compose
+  hosts: remote_nodes
+  gather_facts: true
+
+  roles:
+    - role: microservices_compose

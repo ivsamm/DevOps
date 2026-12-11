@@ -1,0 +1,27 @@
+---
+- name: Создать рабочую директорию на удалённой ноде
+  ansible.builtin.file:
+    path: "{{ work_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Склонировать или обновить репозиторий DevOps
+  ansible.builtin.git:
+    repo: "{{ devops_repo_url }}"
+    dest: "{{ work_dir }}/DevOps"
+    version: "{{ devops_repo_version }}"
+    force: true
+
+- name: Склонировать или обновить репозиторий backend (v2.0)
+  ansible.builtin.git:
+    repo: "{{ backend_repo_url }}"
+    dest: "{{ work_dir }}/lab-git-backend"
+    version: "{{ backend_repo_version }}"
+    force: true
+
+- name: Склонировать или обновить репозиторий frontend (v2.0)
+  ansible.builtin.git:
+    repo: "{{ frontend_repo_url }}"
+    dest: "{{ work_dir }}/lab-git-frontend"
+    version: "{{ frontend_repo_version }}"
+    force: true
