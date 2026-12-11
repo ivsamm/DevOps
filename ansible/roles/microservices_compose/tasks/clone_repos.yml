@@ -4,24 +4,31 @@
     path: "{{ work_dir }}"
     state: directory
     mode: "0755"
+  become: false
 
-- name: Склонировать или обновить репозиторий DevOps
-  ansible.builtin.git:
-    repo: "{{ devops_repo_url }}"
-    dest: "{{ work_dir }}/DevOps"
-    version: "{{ devops_repo_version }}"
-    force: true
+- name: Синхронизировать репозиторий DevOps с локальной машины на удалённую ноду
+  ansible.posix.synchronize:
+    src: /home/ivan/NNTU/4course/devOps/DevOps/
+    dest: "{{ work_dir }}/DevOps/"
+    delete: false
+    rsync_opts:
+      - "--exclude=.git"
+  become: false
 
-- name: Склонировать или обновить репозиторий backend (v2.0)
-  ansible.builtin.git:
-    repo: "{{ backend_repo_url }}"
-    dest: "{{ work_dir }}/lab-git-backend"
-    version: "{{ backend_repo_version }}"
-    force: true
+- name: Синхронизировать репозиторий backend (v2.0) с локальной машины на удалённую ноду
+  ansible.posix.synchronize:
+    src: /home/ivan/NNTU/4course/devOps/lab1/backend/
+    dest: "{{ work_dir }}/lab-git-backend/"
+    delete: false
+    rsync_opts:
+      - "--exclude=.git"
+  become: false
 
-- name: Склонировать или обновить репозиторий frontend (v2.0)
-  ansible.builtin.git:
-    repo: "{{ frontend_repo_url }}"
-    dest: "{{ work_dir }}/lab-git-frontend"
-    version: "{{ frontend_repo_version }}"
-    force: true
+- name: Синхронизировать репозиторий frontend (v2.0) с локальной машины на удалённую ноду
+  ansible.posix.synchronize:
+    src: /home/ivan/NNTU/4course/devOps/lab1/frontend/
+    dest: "{{ work_dir }}/lab-git-frontend/"
+    delete: false
+    rsync_opts:
+      - "--exclude=.git"
+  become: false

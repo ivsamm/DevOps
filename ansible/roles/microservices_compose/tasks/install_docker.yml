@@ -1,4 +1,12 @@
 ---
+- name: Удалить старые файлы репозитория и ключа Docker до обновления кэша APT
+  ansible.builtin.shell: |
+    rm -f /etc/apt/keyrings/docker.gpg /etc/apt/keyrings/docker.asc
+    rm -f /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/docker.sources
+    grep -rn "download.docker.com/linux/ubuntu" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null | cut -d: -f1 | sort -u | xargs -r sed -i '/download.docker.com\/linux\/ubuntu/d'
+  args:
+    executable: /bin/bash
+
 - name: Установить базовые пакеты для работы с репозиториями
   ansible.builtin.apt:
     name:
@@ -14,15 +22,6 @@
     path: /etc/apt/keyrings
     state: directory
     mode: "0755"
-
-- name: Удалить старые файлы репозитория и ключа Docker во избежание конфликта Signed-By
-  ansible.builtin.file:
-    path: "{{ item }}"
-    state: absent
-  loop:
-    - /etc/apt/keyrings/docker.gpg
-    - /etc/apt/sources.list.d/docker.list
-    - /etc/apt/sources.list.d/docker.sources
 
 - name: Скачать GPG-ключ Docker
   ansible.builtin.get_url:

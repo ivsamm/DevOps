@@ -1,6 +1,8 @@
 ---
 - name: Собрать образы и запустить микросервисы через Docker Compose
-  community.docker.docker_compose_v2:
-    project_src: "{{ compose_project_dir }}"
-    state: present
-    build: always
+  ansible.builtin.shell: |
+    set -o pipefail
+    BUILDX_BAKE_ENTITLEMENTS_FS=0 docker compose up -d --build
+  args:
+    chdir: "{{ compose_project_dir }}"
+    executable: /bin/bash

@@ -1,5 +1,8 @@
 ---
 - name: Остановить микросервисы через Docker Compose
-  ansible.builtin.command:
-    cmd: docker compose stop
+  ansible.builtin.shell: |
+    set -o pipefail
+    BUILDX_BAKE_ENTITLEMENTS_FS=0 docker compose stop
+  args:
     chdir: "{{ compose_project_dir }}"
+    executable: /bin/bash

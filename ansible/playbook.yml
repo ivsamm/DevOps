@@ -3,5 +3,15 @@
   hosts: remote_nodes
   gather_facts: true
 
+  vars:
+    work_dir: /home/ivan/devops-lab
+    devops_repo_url: https://github.com/ivsamm/DevOps.git
+    devops_repo_version: main
+    backend_repo_url: https://github.com/ivsamm/lab-git-backend.git
+    backend_repo_version: v2.0
+    frontend_repo_url: https://github.com/ivsamm/lab-git-frontend.git
+    frontend_repo_version: v2.0
+    compose_project_dir: "{{ work_dir }}/DevOps"
+
   roles:
     - role: microservices_compose

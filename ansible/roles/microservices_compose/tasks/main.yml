@@ -1,10 +1,4 @@
 ---
-- name: Загрузить переменные роли по умолчанию
-  ansible.builtin.include_vars:
-    file: ../defaults/main.yml
-  tags:
-    - always
-
 - name: Установка Docker и Docker Compose
   ansible.builtin.import_tasks: install_docker.yml
   tags:
