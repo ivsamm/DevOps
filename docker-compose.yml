@@ -2,7 +2,7 @@ services:
   backend:
     image: lab-git-backend:2.0
     build:
-      context: https://github.com/ivsamm/lab-git-backend.git#v2.0
+      context: ../lab-git-backend
       dockerfile: Dockerfile
     container_name: lab-backend-2.0
     volumes:
@@ -14,7 +14,7 @@ services:
   frontend:
     image: lab-git-frontend:2.0
     build:
-      context: https://github.com/ivsamm/lab-git-frontend.git#v2.0
+      context: ../lab-git-frontend
       dockerfile: Dockerfile
     container_name: lab-frontend-2.0
     depends_on:

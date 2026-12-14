@@ -1,0 +1,17 @@
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jenkins-ci
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /home/ivan/.ssh:/var/jenkins_home/.ssh:ro
+      - /home/ivan/NNTU/4course/devOps:/home/ivan/NNTU/4course/devOps:ro
+
+volumes:
+  jenkins_home:
